@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Our Constellation</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    overflow:hidden;
+    height:100vh;
+    font-family:'Cinzel', serif;
+    background: radial-gradient(circle at top, #1b3c6b, #0b1c33 70%, #050914);
+}
+
+.star{
+    position:absolute;
+    font-size:16px;
+    cursor:pointer;
+    animation:twinkle 2s infinite alternate;
+    user-select:none;
+    filter: drop-shadow(0 0 6px gold);
+}
+
+@keyframes twinkle{
+    from{transform:scale(1); opacity:.7;}
+    to{transform:scale(1.3); opacity:1;}
+}
+
+#popup{
+    position:fixed;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    width:85%;
+    max-width:500px;
+    background:rgba(10,15,30,.95);
+    border:1px solid gold;
+    color:white;
+    padding:25px;
+    border-radius:15px;
+    display:none;
+    text-align:center;
+    box-shadow:0 0 30px gold;
+}
+
+#popup h2{
+    color:gold;
+}
+
+button{
+    margin-top:15px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    background:gold;
+    font-weight:bold;
+}
+
+.title{
+    position:absolute;
+    top:25px;
+    width:100%;
+    text-align:center;
+    color:white;
+    font-size:1.8rem;
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="title">HBD, Love 🪷</div>
+
+<audio id="music" loop>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+
+<!-- ⭐ 21 نجمة -->
+
+<div class="star" style="top:10%;left:12%;" onclick="showMessage(0)">⭐</div>
+<div class="star" style="top:18%;left:35%;" onclick="showMessage(1)">⭐</div>
+<div class="star" style="top:12%;left:60%;" onclick="showMessage(2)">⭐</div>
+<div class="star" style="top:22%;left:82%;" onclick="showMessage(3)">⭐</div>
+
+<div class="star" style="top:35%;left:15%;" onclick="showMessage(4)">⭐</div>
+<div class="star" style="top:30%;left:45%;" onclick="showMessage(5)">⭐</div>
+<div class="star" style="top:38%;left:70%;" onclick="showMessage(6)">⭐</div>
+<div class="star" style="top:28%;left:90%;" onclick="showMessage(7)">⭐</div>
+
+<div class="star" style="top:50%;left:10%;" onclick="showMessage(8)">⭐</div>
+<div class="star" style="top:45%;left:30%;" onclick="showMessage(9)">⭐</div>
+<div class="star" style="top:55%;left:50%;" onclick="showMessage(10)">⭐</div>
+<div class="star" style="top:48%;left:75%;" onclick="showMessage(11)">⭐</div>
+
+<div class="star" style="top:65%;left:20%;" onclick="showMessage(12)">⭐</div>
+<div class="star" style="top:72%;left:40%;" onclick="showMessage(13)">⭐</div>
+<div class="star" style="top:62%;left:60%;" onclick="showMessage(14)">⭐</div>
+<div class="star" style="top:70%;left:85%;" onclick="showMessage(15)">⭐</div>
+
+<div class="star" style="top:82%;left:10%;" onclick="showMessage(16)">⭐</div>
+<div class="star" style="top:85%;left:30%;" onclick="showMessage(17)">⭐</div>
+<div class="star" style="top:80%;left:55%;" onclick="showMessage(18)">⭐</div>
+<div class="star" style="top:88%;left:72%;" onclick="showMessage(19)">⭐</div>
+<div class="star" style="top:83%;left:92%;" onclick="showMessage(20)">⭐</div>
+
+
+<div id="popup">
+<h2 id="date"></h2>
+<p id="text"></p>
+<button onclick="closePopup()">Close</button>
+</div>
+
+<script>
+
+const memories = [
+{date:"🕯", text:"wish you a life full of happiness and peace"},
+{date:"🕯", text:"wish you to always be surrounded by people who truly love you"},
+{date:"🕯", text:"wish you the courage to chase your dreams"},
+{date:"🕯", text:"wish you success in everything you choose to do"},
+{date:"🕯", text:"wish you to always find reasons to live"},
+{date:"🕯", text:"wish you friendships that last forever"},
+{date:"🕯", text:"wish you to keep growing and becoming your best self"},
+{date:"🕯", text:"wish you to always believe in yourself"},
+{date:"🕯", text:"wish you to always feel loved and appreciated"},
+{date:"🕯", text:"wish you strength during hard times"},
+{date:"🕯", text:"wish you the ability to let go of anything that hurts you"},
+{date:"🕯", text:" wish you mornings that feel like new beginnings and nights full of peace"},
+{date:"🕯", text:"wish you the courage to leave places that no longer feel like home"},
+{date:"🕯", text:"️wish you always find your way back to yourself"},
+{date:"🕯", text:"wish you never forget how much light you bring into my life"},
+{date:"🕯", text:"️Wish you to always know that I love you"},
+{date:"🕯", text:"wish you endless warm and beautiful memories (with me please)"},
+{date:"🕯", text:"️Wish you of money (hate to say that but in this society that's important)"},
+{date:"🕯", text:"️wish the little kid you once were would be always proud of the person you become"},
+{date:"🕯", text:"️wish you a home full of cats and no one who gets mad at them."},
+{date:"🕯", text:"️wish we could meet one day, even though that's a little bit scary"}
+];
+
+
+function showMessage(i){
+
+document.getElementById("date").innerText = memories[i].date;
+
+document.getElementById("text").innerText = memories[i].text;
+
+document.getElementById("popup").style.display="block";
+
+
+}
+
+
+function closePopup(){
+
+document.getElementById("popup").style.display="none";
+
+}
+
+</script>
+
+
+</body>
+</html>
